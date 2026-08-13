@@ -29,10 +29,17 @@ set HOUDINI_USD_DSO_PATH=%OMNI_ROOT%\omni_usd_resolver\usd\omniverse\resolver\re
 set PATH=%OMNI_ROOT%\lib;%OMNI_ROOT%\omni_usd_resolver;%OMNI_ROOT%\omni_client_library;%PATH%
 
 set HOMNI_ENABLE_EXPERIMENTAL=1
-set HOMNI_DEFAULT_CONNECTIONS=localhost
+:: Do not register a default localhost connection.  This causes the Houdini
+:: file browser to hang on first open if no Nucleus server is running locally.
+:: set HOMNI_DEFAULT_CONNECTIONS=localhost
 set HOMNI_ENABLE_LOGFILE=1
 
 set HOUDINI_DSO_ERROR=2
+
+:: Python 3.8+ uses safe DLL loading by default, which breaks extension modules
+:: that rely on PATH to resolve dependent DLLs (e.g. homni.client -> HoudiniOmni.dll).
+:: Restore legacy behavior so that PATH directories are searched for DLLs.
+set PYTHONLEGACYWINDOWSDLLLOADING=1
 
 :: set HOMNI_CARB_SETTINGS_TOML_PATH=%userprofile%\Documents\houdini20.0;%userprofile%\Documents\houdini20.0\omniverse
 

@@ -11,6 +11,10 @@ if exist %~dp0_build\ (rmdir %~dp0_build /s /q)
 if exist %~dp0_compiler\ (rmdir %~dp0_compiler /s /q)
 if exist %~dp0_dependencies\ (rmdir %~dp0_dependencies /s /q)
 
+if exist %~dp0_repo\ (
+    rmdir %~dp0_repo /s /q
+)
+
 if NOT "%KEEP_STAGING%" == "true" (
     if exist %~dp0_staging\ (
         rmdir %~dp0_staging /s /q

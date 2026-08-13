@@ -11,6 +11,9 @@
 #pragma once
 
 #include <FS/FS_Writer.h>
+#if defined(HOUDINI_22) || __has_include(<FS/FS_WriterStream.h>)
+#include <FS/FS_WriterStream.h>
+#endif
 
 namespace homni
 {

@@ -88,6 +88,14 @@ xcopy %~dp0_build\HoudiniOmniPy\%CONFIG%\client.pyd %BINDINGS_PYTHON%\homni\ /f 
 :: Copy homni __init__.py
 xcopy %~dp0python\python_libs\homni\__init__.py %BINDINGS_PYTHON%\homni\ /f /i /y /r
 
+:: Copy homni pure-Python modules (logging, utils, ui) next to the compiled client.pyd
+:: so the omni\python\homni package is complete and does not rely on pkgutil.extend_path
+:: merging with python3.13libs\homni at runtime.
+xcopy %~dp0python\python_libs\homni %BINDINGS_PYTHON%\homni /s /f /i /y /r
+
+:: Copy omni Python 3.13 compatibility shim modules (omni.client, omni.log, etc.)
+xcopy %~dp0python\python_libs\omni %BINDINGS_PYTHON%\omni /s /f /i /y /r
+
 :: plugins files
 xcopy %~dp0_build\target-deps\carb_sdk_plugins\_build\windows-x86_64\%CONFIG%\carb.dll %OMNI_BASE%\lib\
 
@@ -102,7 +110,7 @@ robocopy %~dp0_build\target-deps\carb_sdk_plugins\_build\windows-x86_64\%CONFIG%
 
 :: Houdini dir
 :: Copy pythonrc.py
-xcopy %~dp0python\python_libs\pythonrc.py %HOUDINI_BASE%\python%PY_VER%libs\ /f /y /r
+xcopy %~dp0python\python_libs\pythonrc.py %HOUDINI_BASE%\python%PY_VER%libs\ /f /i /y /r
 xcopy %~dp0houdini-help\command.help %HOUDINI_BASE%\help\ /f /i /y /r
 xcopy %~dp0assets\help\nodes\lop\* %HOUDINI_BASE%\help\nodes\lop\ /f /i /y /r
 xcopy %~dp0assets\help\nodes\other\* %HOUDINI_BASE%\help\nodes\other\ /f /i /y /r

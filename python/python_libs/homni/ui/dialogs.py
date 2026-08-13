@@ -12,9 +12,15 @@ import pathlib
 
 import hou
 from homni import client, logging
-from PySide2 import QtCore, QtUiTools, QtWidgets
-from PySide2.QtCore import *
-from PySide2.QtWidgets import *
+
+try:
+    from PySide6 import QtCore, QtUiTools, QtWidgets
+    from PySide6.QtCore import *
+    from PySide6.QtWidgets import *
+except ImportError:
+    from PySide2 import QtCore, QtUiTools, QtWidgets
+    from PySide2.QtCore import *
+    from PySide2.QtWidgets import *
 
 LOGGER = logging.get_homni_logger()
 
@@ -108,7 +114,8 @@ class OmniConnectDialog(QDialog):
         omni_host = self.serverEdit.text()
         if omni_host and client.isOmniversePath(omni_host):
             omni_host = client.parseOmniPath(omni_host).host
-        client.reconnect("omniverse://" + omni_host)
+        url = "omniverse://" + omni_host
+        client.reconnect(url)
         self.serverEdit.clear()
 
     def connectionListSelectionChanged(self):
@@ -172,6 +179,7 @@ class OmniConnectDialog(QDialog):
         self.messageGroupBox.show()
 
     def updateConnectionList(self):
+        t0 = time.time()
         if self.connection_update_count == client.connectionUpdateCount():
             # No change to the connection list
             return
@@ -179,6 +187,7 @@ class OmniConnectDialog(QDialog):
         prev_selected = list(self.prev_selected)
 
         connections = client.listConnections()
+
         self.connList.clear()
 
         for conn in connections:

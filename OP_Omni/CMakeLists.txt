@@ -24,6 +24,8 @@ if (WIN32)
         HoudiniOmni
         ${HOUDINI_DIR}/custom/houdini/dsolib/hboost_python${PY_VER_INT}-mt-x64.lib
         ${PYTHON_LIBS_DIR}/python${PY_VER_INT}.lib
+        ${HOUDINI_DIR}/custom/houdini/dsolib/libpxr_boost.lib
+        ${HOUDINI_DIR}/custom/houdini/dsolib/libpxr_python.lib
         ${HOUDINI_DIR}/custom/houdini/dsolib/libpxr_gf.lib
         ${HOUDINI_DIR}/custom/houdini/dsolib/libpxr_sdf.lib
         ${HOUDINI_DIR}/custom/houdini/dsolib/libpxr_tf.lib

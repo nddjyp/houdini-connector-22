@@ -17,6 +17,7 @@
 
 #include <UT/UT_DirUtil.h>
 #include <fstream>
+#include <iostream>
 
 using namespace std;
 

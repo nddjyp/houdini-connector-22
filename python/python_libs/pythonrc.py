@@ -23,8 +23,16 @@ import traceback
 from functools import partial
 
 import hou
-import omni.client
-from PySide2 import QtCore
+
+try:
+    import omni.client
+except ImportError:
+    omni = type("omni", (), {"client": None})()
+
+try:
+    from PySide6 import QtCore
+except ImportError:
+    from PySide2 import QtCore
 
 LOGGER = None
 
@@ -71,7 +79,10 @@ except ImportError:
 
 homni.client.initialize()
 
-import omni.log
+try:
+    import omni.log
+except ImportError:
+    pass
 
 # homni python modules
 from homni import logging, utils
@@ -86,7 +97,11 @@ def init_logger():
     LOGGER = logging.get_homni_logger()
 
     # Log client versions
-    LOGGER.info(f"omni.client version - {omni.client.get_version()}")
+    try:
+        omni_client_version = omni.client.get_version() if omni.client else "unavailable"
+    except Exception:
+        omni_client_version = "unavailable"
+    LOGGER.info(f"omni.client version - {omni_client_version}")
     LOGGER.info(f"homni.client version - {homni.client.getVersionString()}")
 
 
@@ -132,7 +147,8 @@ def _omni_auth_cb(show, server, handle):
             # The dialog might have been destroyed already.
             pass
         AUTH_DIALOG = None
-        omni.client.authentication_cancel(handle)
+        if omni.client:
+            omni.client.authentication_cancel(handle)
         LOGGER.warning(rf"Sign in to {server} canceled.")
 
     def get_dialog_pop_pos():
@@ -216,7 +232,8 @@ def safe_execute(func):
 
 if hou.isUIAvailable():
     # Override the default cancel login dialog to prevent a houdini lock
-    safe_execute(partial(omni.client.set_authentication_message_box_callback, omni_auth_cb))
+    if omni.client:
+        safe_execute(partial(omni.client.set_authentication_message_box_callback, omni_auth_cb))
 
 # Setup Houdini expression globals
 safe_execute(setup_expression_globals)
